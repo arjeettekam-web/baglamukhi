@@ -27,4 +27,4 @@ One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
 - Generated at build: `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, share images (`app/opengraph-image.jpg`), canonical URL and JSON-LD (WebSite, HinduTemple, Person, Service with prices, FAQPage).
 - The site URL comes from GitHub Pages automatically (`SITE_URL` in the workflow), so a custom domain needs no code change.
 - Google Search Console: add a URL-prefix property for the site, choose **HTML tag**, copy only the `content="…"` code into repo **Settings → Secrets and variables → Actions → Variables** as `GOOGLE_SITE_VERIFICATION`, re-run the deploy, then verify and submit `sitemap.xml`.
-- `robots.txt` only takes effect at a domain root, i.e. once a custom domain is used; on `*.github.io/<repo>/` submit the sitemap in Search Console instead.
+- Live at the custom domain https://baglamukhishakti.com, so `robots.txt` and `sitemap.xml` sit at the domain root where crawlers expect them. Keep **Settings → Pages → Enforce HTTPS** on.

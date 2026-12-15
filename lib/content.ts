@@ -16,7 +16,10 @@ export const CONFIG = {
 /* ================= SEO ================= */
 // Full public URL of the site, no trailing slash. The deploy workflow sets SITE_URL from GitHub Pages;
 // if you add a custom domain later, it updates automatically.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://arjeettekam-web.github.io/baglamukhi").replace(/\/$/, "");
+// Always https: GitHub Pages serves both, and Google should index a single version.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://baglamukhishakti.com")
+  .replace(/^http:\/\//, "https://")
+  .replace(/\/$/, "");
 
 export const SEO = {
   title: "माँ बगलामुखी हवन नलखेड़ा | Baglamukhi Havan & Puja Nalkheda – पं. ऋषभ शर्मा",
