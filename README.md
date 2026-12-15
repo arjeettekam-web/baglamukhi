@@ -20,3 +20,11 @@ npm run build    # static site in ./out
 
 Every push to `main` builds and deploys to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
+
+## SEO
+
+- Title, description and keywords: `SEO` in [`lib/content.ts`](lib/content.ts). The About section and FAQ there are the main indexable text.
+- Generated at build: `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, share images (`app/opengraph-image.jpg`), canonical URL and JSON-LD (WebSite, HinduTemple, Person, Service with prices, FAQPage).
+- The site URL comes from GitHub Pages automatically (`SITE_URL` in the workflow), so a custom domain needs no code change.
+- Google Search Console: add a URL-prefix property for the site, choose **HTML tag**, copy only the `content="…"` code into repo **Settings → Secrets and variables → Actions → Variables** as `GOOGLE_SITE_VERIFICATION`, re-run the deploy, then verify and submit `sitemap.xml`.
+- `robots.txt` only takes effect at a domain root, i.e. once a custom domain is used; on `*.github.io/<repo>/` submit the sitemap in Search Console instead.

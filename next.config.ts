@@ -11,7 +11,13 @@ const nextConfig: NextConfig = {
   basePath,
   trailingSlash: true,
   images: { unoptimized: true },
-  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+    // Absolute site URL for canonical links, sitemap and social previews (set by the deploy workflow).
+    NEXT_PUBLIC_SITE_URL: process.env.SITE_URL ?? "",
+    // Google Search Console "HTML tag" verification code (optional repo variable).
+    NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: process.env.GOOGLE_SITE_VERIFICATION ?? "",
+  },
 };
 
 export default nextConfig;

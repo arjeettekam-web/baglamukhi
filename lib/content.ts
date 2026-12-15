@@ -13,6 +13,55 @@ export const CONFIG = {
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Maa+Baglamukhi+Mandir+Nalkheda+Agar+Malwa",
 };
 
+/* ================= SEO ================= */
+// Full public URL of the site, no trailing slash. The deploy workflow sets SITE_URL from GitHub Pages;
+// if you add a custom domain later, it updates automatically.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://arjeettekam-web.github.io/baglamukhi").replace(/\/$/, "");
+
+export const SEO = {
+  title: "माँ बगलामुखी हवन नलखेड़ा | Baglamukhi Havan & Puja Nalkheda – पं. ऋषभ शर्मा",
+  description:
+    "नलखेड़ा (जिला आगर मालवा, म.प्र.) स्थित माँ बगलामुखी मंदिर में हवन, पूजा व अनुष्ठान बुक करें। सामान्य पूजा ₹2,100, विशेष पूजा ₹5,100 (21 जड़ी-बूटियाँ), महाविशेष पूजा ₹11,000 (36 जड़ी-बूटियाँ, सर्वबाधा निवारण)। Book Baglamukhi havan in Nalkheda with Pt. Rishabh Sharma: call / WhatsApp 9179074823.",
+  keywords: [
+    // English
+    "Baglamukhi Havan Nalkheda",
+    "Baglamukhi Puja Nalkheda",
+    "Maa Baglamukhi Mandir Nalkheda",
+    "Nalkheda Baglamukhi Temple",
+    "Baglamukhi Temple Madhya Pradesh",
+    "Baglamukhi Temple Agar Malwa",
+    "Baglamukhi Havan booking",
+    "Baglamukhi Puja online booking",
+    "Baglamukhi Havan price",
+    "Baglamukhi Havan cost Nalkheda",
+    "Baglamukhi Anushthan",
+    "Baglamukhi Anushthan Nalkheda",
+    "Shatru Nashak Havan",
+    "Shatru Nashak Puja",
+    "Sarva Badha Nivaran Puja",
+    "Baglamukhi Jaap",
+    "Pitambara Havan",
+    "Pandit in Nalkheda",
+    "Nalkheda Pandit contact number",
+    "Pandit Rishabh Sharma Nalkheda",
+    // हिंदी
+    "माँ बगलामुखी मंदिर नलखेड़ा",
+    "नलखेड़ा बगलामुखी हवन",
+    "बगलामुखी हवन",
+    "बगलामुखी पूजा",
+    "बगलामुखी अनुष्ठान",
+    "बगलामुखी हवन खर्च",
+    "शत्रु नाशक हवन",
+    "सर्वबाधा निवारण पूजा",
+    "नलखेड़ा पंडित",
+    "पं. ऋषभ शर्मा नलखेड़ा",
+    "आगर मालवा बगलामुखी मंदिर",
+    "पीताम्बरा माँ",
+  ],
+  // Google Search Console "HTML tag" verification code (set as repo variable GOOGLE_SITE_VERIFICATION).
+  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
+};
+
 export type Puja = {
   id: string;
   icon: string;
@@ -105,8 +154,8 @@ export const PUJAS: Puja[] = [
  */
 export type Media = { type: "image" | "video"; src: string; poster?: string; en: string; hi: string };
 export const GALLERY: Media[] = [
-  { type: "image", src: "/gallery/maa-baglamukhi-darshan.jpg", en: "Maa Baglamukhi darshan, Nalkheda", hi: "माँ बगलामुखी दर्शन, नलखेड़ा" },
-  { type: "image", src: "/gallery/havan.jpg", en: "Havan in progress", hi: "हवन संपन्न होते हुए" },
+  { type: "image", src: "/gallery/maa-baglamukhi-darshan.jpg", en: "Trimukhi Maa Baglamukhi darshan, Nalkheda", hi: "त्रिमुखी माँ बगलामुखी दर्शन, नलखेड़ा" },
+  { type: "image", src: "/gallery/havan.jpg", en: "Baglamukhi havan in progress at Nalkheda", hi: "नलखेड़ा में बगलामुखी हवन" },
   { type: "image", src: "/gallery/maa-shringar.jpg", en: "Maa’s shringar", hi: "माँ का श्रृंगार" },
 ];
 
@@ -144,6 +193,12 @@ export const T = {
     s4p: "Join in person or receive a live / recorded video.",
     galH: "Gallery",
     galSub: "Photos & videos from Nalkheda",
+    aboutH: "Maa Baglamukhi Mandir, Nalkheda",
+    aboutP: [
+      "Maa Baglamukhi Mandir in Nalkheda (Dist. Agar Malwa, Madhya Pradesh) stands on the bank of the Lakhundar river and is revered as one of India’s main Baglamukhi siddh peeths. Maa’s three-faced (trimukhi) form is worshipped here; by tradition the temple dates to the Mahabharata era, when the Pandavas are believed to have worshipped Maa on Shri Krishna’s advice.",
+      "Maa Baglamukhi, also called Pitambara, is the eighth of the ten Mahavidyas. Devotees perform Baglamukhi havan, puja, jaap and anushthan here, believing it helps overcome enemies (shatru badha), court cases and every kind of obstacle.",
+      "Pt. Rishabh Sharma performs Samanya, Vishesh and Maha Vishesh havan and Baglamukhi anushthan at Nalkheda with full vidhi-vidhan, in person or online with a sankalp in your name.",
+    ],
     malaH: "Digital Mala",
     malaSub: "Tap to count your jaap.",
     rounds: "Rounds completed:",
@@ -154,6 +209,8 @@ export const T = {
       ["How much is the temple receipt?", "Samanya puja: ₹350 (included in the ₹2,100). Vishesh puja: ₹500. Maha Vishesh puja: ₹700."],
       ["How do I book an anushthan?", "Call Pandit ji on +91 91790 74823. You will get full details about the anushthan on the call."],
       ["Can I book without coming to Nalkheda?", "Yes. The sankalp is taken in your name. Choose “Online – live video” or “recorded video” when booking."],
+      ["Why is Baglamukhi havan performed?", "Devotees believe Maa Baglamukhi havan helps overcome enemies (shatru badha), court cases, debts and other obstacles. The right puja depends on your need: ask Pandit ji on a call."],
+      ["Where is Maa Baglamukhi Mandir, Nalkheda?", "In Nalkheda town, Dist. Agar Malwa, Madhya Pradesh, on the bank of the Lakhundar river. Use the “Directions” button above for Google Maps."],
       ["How is payment done?", "Pandit ji shares payment details on WhatsApp or by phone after confirming your booking."],
     ],
     notice: "Bookings are taken only on +91 91790 74823 (call / WhatsApp). This is the personal booking site of Pt. Rishabh Sharma, not the temple trust’s website.",
@@ -201,6 +258,12 @@ export const T = {
     s4p: "स्वयं उपस्थित हों या लाइव / रिकॉर्डेड वीडियो पाएँ।",
     galH: "गैलरी",
     galSub: "नलखेड़ा के फोटो व वीडियो",
+    aboutH: "माँ बगलामुखी मंदिर, नलखेड़ा",
+    aboutP: [
+      "नलखेड़ा (जिला आगर मालवा, मध्य प्रदेश) में लखुंदर नदी के तट पर स्थित माँ बगलामुखी मंदिर देश के प्रमुख बगलामुखी सिद्ध पीठों में गिना जाता है। यहाँ माँ के त्रिमुखी स्वरूप की पूजा होती है। मान्यता है कि यह मंदिर महाभारत काल का है और भगवान श्रीकृष्ण के कहने पर पांडवों ने यहाँ माँ की आराधना की थी।",
+      "माँ बगलामुखी, जिन्हें पीताम्बरा भी कहा जाता है, दस महाविद्याओं में आठवीं महाविद्या हैं। श्रद्धालु यहाँ बगलामुखी हवन, पूजा, जाप और अनुष्ठान करवाते हैं। मान्यता है कि इससे शत्रु बाधा, कोर्ट-कचहरी और हर प्रकार की बाधाओं से मुक्ति मिलती है।",
+      "पं. ऋषभ शर्मा नलखेड़ा में सामान्य, विशेष व महाविशेष हवन तथा बगलामुखी अनुष्ठान पूर्ण विधि-विधान से करवाते हैं, आप स्वयं आकर या ऑनलाइन, आपके नाम के संकल्प के साथ।",
+    ],
     malaH: "डिजिटल माला",
     malaSub: "जाप गिनने के लिए टैप करें।",
     rounds: "पूर्ण मालाएँ:",
@@ -211,6 +274,8 @@ export const T = {
       ["रसीद कितनी लगती है?", "सामान्य पूजा: ₹350 (₹2,100 में शामिल)। विशेष पूजा: ₹500। महाविशेष पूजा: ₹700।"],
       ["अनुष्ठान कैसे बुक करें?", "पंडित जी को +91 91790 74823 पर कॉल करें। कॉल द्वारा आपको अनुष्ठान की पूरी जानकारी प्राप्त होगी।"],
       ["क्या नलखेड़ा आए बिना बुकिंग हो सकती है?", "हाँ। संकल्प आपके नाम से लिया जाता है। बुकिंग में “ऑनलाइन – लाइव वीडियो” या “रिकॉर्डेड वीडियो” चुनें।"],
+      ["बगलामुखी हवन क्यों किया जाता है?", "मान्यता है कि माँ बगलामुखी हवन से शत्रु बाधा, कोर्ट-कचहरी, कर्ज़ और अन्य बाधाओं से मुक्ति मिलती है। आपकी आवश्यकता के अनुसार कौन-सी पूजा उचित है, यह पंडित जी से कॉल पर पूछें।"],
+      ["माँ बगलामुखी मंदिर नलखेड़ा कहाँ है?", "नलखेड़ा नगर, जिला आगर मालवा, मध्य प्रदेश में, लखुंदर नदी के तट पर। गूगल मैप के लिए ऊपर “रास्ता देखें” बटन दबाएँ।"],
       ["भुगतान कैसे होता है?", "बुकिंग की पुष्टि के बाद पंडित जी व्हाट्सएप या फ़ोन पर भुगतान विवरण देते हैं।"],
     ],
     notice: "बुकिंग केवल +91 91790 74823 (कॉल / व्हाट्सएप) पर ली जाती है। यह पं. ऋषभ शर्मा की व्यक्तिगत बुकिंग वेबसाइट है, मंदिर ट्रस्ट की वेबसाइट नहीं।",

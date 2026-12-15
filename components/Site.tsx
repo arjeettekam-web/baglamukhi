@@ -159,6 +159,14 @@ export default function Site() {
           </div>
         </section>
 
+        <section id="about" className="about">
+          <h2 className="reveal">{t.aboutH}</h2>
+          <p className="sub reveal">📍 {CONFIG.place[lang]}</p>
+          <div className="about-body reveal">
+            {t.aboutP.map((para) => <p key={para.slice(0, 24)}>{para}</p>)}
+          </div>
+        </section>
+
         <section id="pandit">
           <h2 className="reveal">{t.panditH}</h2>
           <p className="sub reveal">{t.panditSub}</p>

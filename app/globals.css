@@ -76,6 +76,12 @@ html[lang=hi] section h2{font-size:clamp(26px,7vw,38px)}
 .row b em{font:700 17px var(--serif);font-style:normal;font-variant-numeric:lining-nums;color:var(--saffron);margin-left:6px;white-space:nowrap}
 .row span{font-size:12px;color:var(--muted)}
 
+/* About */
+.about-body{background:linear-gradient(135deg,#2b0a12,#17060c);border:1px solid #f5b82e33;border-radius:24px;padding:22px 20px;display:grid;gap:12px}
+.about-body p{color:var(--muted);font-size:15px;line-height:1.75}
+.about-body p:first-child::first-letter{font:700 2.4em/1 var(--serif);color:var(--yellow);float:left;margin:4px 8px 0 0}
+html[lang=hi] .about-body p:first-child::first-letter{font:inherit;float:none;margin:0;color:inherit}
+
 /* Pandit card */
 .alt{color:var(--gold);font-size:13px;opacity:.85}
 .pandit{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center;background:linear-gradient(135deg,#2b0a12,#17060c);border:1px solid #f5b82e44;border-radius:24px;padding:24px 20px;transition:transform .25s ease-out}

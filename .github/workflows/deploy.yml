@@ -30,6 +30,10 @@ jobs:
         env:
           # "/<repo-name>" for a project site, "" for a custom domain or <user>.github.io
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Full site URL for canonical links, sitemap.xml and social previews
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Optional: Settings → Secrets and variables → Actions → Variables → GOOGLE_SITE_VERIFICATION
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ./out
