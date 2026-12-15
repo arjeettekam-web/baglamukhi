@@ -1,75 +1,113 @@
 /* ================= Site content: edit here ================= */
 
 export type Lang = "hi" | "en";
+type L<T = string> = Record<Lang, T>;
 
 export const CONFIG = {
   pandit: { en: "Pt. Rishabh Sharma", hi: "पं. ऋषभ शर्मा" },
   temple: { en: "Maa Baglamukhi Mandir", hi: "माँ बगलामुखी मंदिर" },
-  place: { en: "Nalkheda, Madhya Pradesh", hi: "नलखेड़ा, मध्य प्रदेश" },
+  place: { en: "Nalkheda, Dist. Agar Malwa, Madhya Pradesh, India", hi: "नलखेड़ा, जिला आगर मालवा, मध्य प्रदेश" },
   phoneDisplay: "+91 91790 74823",
   phoneTel: "+919179074823",
   whatsapp: "919179074823", // country code + number, no "+"
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Maa+Baglamukhi+Mandir+Nalkheda",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Maa+Baglamukhi+Mandir+Nalkheda+Agar+Malwa",
 };
 
 export type Puja = {
   id: string;
   icon: string;
-  featured?: boolean;
-  price: number;
   en: string;
   hi: string;
-  time: Record<Lang, string>;
-  tag: Record<Lang, string>;
-  desc: Record<Lang, string>;
-  points: Record<Lang, string[]>;
+  price: number | null; // null = details on call
+  receipt?: number;
+  time?: L;
+  tag: L;
+  desc: L;
+  points: L<string[]>;
 };
 
 export const PUJAS: Puja[] = [
   {
     id: "samanya",
     icon: "🪔",
-    price: 2100,
     en: "Samanya Puja",
     hi: "सामान्य पूजा",
+    price: 2100,
+    receipt: 350,
     time: { en: "45 min", hi: "45 मिनट" },
     tag: { en: "Standard havan", hi: "सामान्य हवन" },
     desc: {
-      en: "Maa Baglamukhi puja and havan, performed by Pandit ji at the Nalkheda temple.",
-      hi: "नलखेड़ा मंदिर में पंडित जी द्वारा माँ बगलामुखी की पूजा व हवन।",
+      en: "A 45-minute Maa Baglamukhi puja and havan at the Nalkheda temple.",
+      hi: "नलखेड़ा मंदिर में माँ बगलामुखी की 45 मिनट की पूजा व हवन।",
     },
     points: {
-      en: ["45-minute puja & havan", "Dakshina ₹2,100", "₹350 of this goes to the temple receipt"],
-      hi: ["45 मिनट की पूजा व हवन", "दक्षिणा ₹2,100", "इसमें ₹350 मंदिर रसीद के लगते हैं"],
+      en: ["45-minute puja & havan", "Dakshina ₹2,100", "₹350 of this goes to the receipt"],
+      hi: ["45 मिनट की पूजा व हवन", "दक्षिणा ₹2,100", "इसमें ₹350 रसीद के लगते हैं"],
     },
   },
   {
     id: "vishesh",
-    icon: "🌶️",
-    featured: true,
-    price: 5100,
+    icon: "🌿",
     en: "Vishesh Puja",
     hi: "विशेष पूजा",
+    price: 5100,
+    receipt: 500,
     time: { en: "1 hour", hi: "1 घंटा" },
     tag: { en: "For a special wish", hi: "विशेष मनोकामना हेतु" },
     desc: {
-      en: "Performed for a special wish (manokamna): a red-chilli havan with 21 kinds of herbs.",
-      hi: "विशेष मनोकामना के लिए की जाने वाली पूजा: 21 प्रकार की जड़ी-बूटी के साथ लाल मिर्च का हवन।",
+      en: "A 1-hour puja for a special wish (manokamna), performed with 21 kinds of herbs.",
+      hi: "1 घंटे की पूजा जो विशेष मनोकामना के लिए की जाती है। 21 प्रकार की जड़ी-बूटियों के द्वारा आपकी पूजा होती है।",
     },
     points: {
-      en: ["1-hour puja for a special manokamna", "Red-chilli havan with 21 kinds of herbs", "Dakshina ₹5,100"],
-      hi: ["विशेष मनोकामना के लिए 1 घंटे की पूजा", "21 प्रकार की जड़ी-बूटी के साथ लाल मिर्च का हवन", "दक्षिणा ₹5,100"],
+      en: ["1-hour puja for a special manokamna", "Performed with 21 kinds of herbs", "Dakshina ₹5,100 · receipt ₹500"],
+      hi: ["विशेष मनोकामना के लिए 1 घंटे की पूजा", "21 प्रकार की जड़ी-बूटियों के द्वारा पूजा", "दक्षिणा ₹5,100 · रसीद ₹500"],
+    },
+  },
+  {
+    id: "mahavishesh",
+    icon: "🔱",
+    en: "Maha Vishesh Puja",
+    hi: "महाविशेष पूजा",
+    price: 11000,
+    receipt: 700,
+    time: { en: "2 hours", hi: "2 घंटे" },
+    tag: { en: "Removal of all obstacles", hi: "सर्वबाधा निवारण हेतु" },
+    desc: {
+      en: "A 2-hour puja with full vidhi-vidhan and 36 kinds of herbs, for the removal of all obstacles (sarva-badha nivaran).",
+      hi: "सर्वबाधा निवारण के लिए 36 प्रकार की जड़ी-बूटियों के द्वारा विधि-विधान के साथ 2 घंटे की पूजा।",
+    },
+    points: {
+      en: ["2-hour puja with full vidhi-vidhan", "Performed with 36 kinds of herbs", "Dakshina ₹11,000 · receipt ₹700"],
+      hi: ["विधि-विधान के साथ 2 घंटे की पूजा", "36 प्रकार की जड़ी-बूटियों के द्वारा पूजा", "दक्षिणा ₹11,000 · रसीद ₹700"],
+    },
+  },
+  {
+    id: "anushthan",
+    icon: "📿",
+    en: "Baglamukhi Anushthan",
+    hi: "बगलामुखी अनुष्ठान",
+    price: null,
+    tag: { en: "Details on call", hi: "जानकारी कॉल पर" },
+    desc: {
+      en: "For a Maa Baglamukhi anushthan, please get in touch. Pandit ji will give you full details on a call. Jai Mata Di.",
+      hi: "माँ बगलामुखी अनुष्ठान के लिए आप संपर्क कर सकते हैं, कॉल द्वारा आपको अधिक जानकारी प्राप्त होगी। जय माता दी।",
+    },
+    points: {
+      en: ["Full details on a call with Pandit ji", "Call / WhatsApp +91 91790 74823"],
+      hi: ["पूरी जानकारी पंडित जी से कॉल पर", "कॉल / व्हाट्सएप +91 91790 74823"],
     },
   },
 ];
 
-/* Add real photos: put files in /public/gallery and set src to "/gallery/name.jpg". Empty src shows a placeholder tile. */
-export const GALLERY = [
-  { src: "", e: "🛕", en: "Temple darshan", hi: "मंदिर दर्शन" },
-  { src: "", e: "🔥", en: "Havan in progress", hi: "हवन संपन्न होते हुए" },
-  { src: "", e: "🌶️", en: "Red-chilli havan", hi: "लाल मिर्च हवन" },
-  { src: "", e: "🌼", en: "Maa’s shringar", hi: "माँ का श्रृंगार" },
-  { src: "", e: "📿", en: "Mantra jaap", hi: "मंत्र जाप" },
+/*
+ * Gallery: put files in /public/gallery and list them here.
+ * Videos: { type: "video", src: "/gallery/clip.mp4", poster: "/gallery/clip.jpg" } (poster optional).
+ */
+export type Media = { type: "image" | "video"; src: string; poster?: string; en: string; hi: string };
+export const GALLERY: Media[] = [
+  { type: "image", src: "/gallery/maa-baglamukhi-darshan.jpg", en: "Maa Baglamukhi darshan, Nalkheda", hi: "माँ बगलामुखी दर्शन, नलखेड़ा" },
+  { type: "image", src: "/gallery/havan.jpg", en: "Havan in progress", hi: "हवन संपन्न होते हुए" },
+  { type: "image", src: "/gallery/maa-shringar.jpg", en: "Maa’s shringar", hi: "माँ का श्रृंगार" },
 ];
 
 export const T = {
@@ -78,15 +116,18 @@ export const T = {
     wa: "WhatsApp",
     call: "Call",
     heroH: "Maa Baglamukhi Havan, Nalkheda",
-    heroP: "Havan performed with full vidhi by Pt. Rishabh Sharma at Maa Baglamukhi Mandir, Nalkheda (Madhya Pradesh). Call or WhatsApp directly to book.",
+    heroP: "Havan performed with full vidhi by Pt. Rishabh Sharma at Maa Baglamukhi Mandir, Nalkheda (Dist. Agar Malwa, M.P.). Call or WhatsApp directly to book.",
     explore: "See havan options",
     callNow: "Call Pandit ji",
     hint: "Drag the lotus · tap to awaken it",
     pujaH: "Havan Options",
-    pujaSub: "Choose the puja that suits your need.",
-    book: "Book this puja",
-    popular: "Special wish",
+    pujaSub: "Maa Baglamukhi havan is done in three ways. Swipe the cards, tap the front one to book.",
+    bookThis: "Book this seva",
+    book: "Book",
+    tapBook: "Tap to book  ›",
+    onCall: "Details on call",
     dakshina: "Dakshina",
+    receipt: "Receipt",
     panditH: "Your Purohit",
     panditSub: "Talk to Pandit ji directly about date, muhurat and sankalp.",
     panditRole: "Purohit, Maa Baglamukhi Mandir",
@@ -94,23 +135,24 @@ export const T = {
     howH: "How it works",
     howSub: "Simple, transparent, personal.",
     s1h: "Choose & message",
-    s1p: "Pick Samanya or Vishesh puja and send your details on WhatsApp, or call.",
+    s1p: "Pick a puja and send your details on WhatsApp, or call.",
     s2h: "Sankalp & schedule",
     s2p: "Pandit ji confirms the date, muhurat and the sankalp in your name.",
-    s3h: "Havan is performed",
-    s3p: "The havan is performed with full vidhi at the Nalkheda temple.",
+    s3h: "Puja is performed",
+    s3p: "The puja and havan are performed with full vidhi at the Nalkheda temple.",
     s4h: "Darshan & prasad",
     s4p: "Join in person or receive a live / recorded video.",
     galH: "Gallery",
-    galSub: "Moments from Nalkheda",
+    galSub: "Photos & videos from Nalkheda",
     malaH: "Digital Mala",
     malaSub: "Tap to count your jaap.",
     rounds: "Rounds completed:",
     per: "108 per round",
     faqH: "Questions",
     faq: [
-      ["What is the difference between Samanya and Vishesh puja?", "Samanya puja (₹2,100) is a 45-minute puja and havan. Vishesh puja (₹5,100) is a 1-hour puja done for a special wish, with a red-chilli havan using 21 kinds of herbs."],
-      ["Is the temple receipt included?", "For Samanya puja, ₹350 of the ₹2,100 goes to the temple receipt. Ask Pandit ji on WhatsApp for any other details."],
+      ["What is the difference between the three pujas?", "Samanya puja (₹2,100) is a 45-minute puja and havan. Vishesh puja (₹5,100) is a 1-hour puja for a special wish, performed with 21 kinds of herbs. Maha Vishesh puja (₹11,000) is a 2-hour puja with full vidhi-vidhan and 36 kinds of herbs, for the removal of all obstacles."],
+      ["How much is the temple receipt?", "Samanya puja: ₹350 (included in the ₹2,100). Vishesh puja: ₹500. Maha Vishesh puja: ₹700."],
+      ["How do I book an anushthan?", "Call Pandit ji on +91 91790 74823. You will get full details about the anushthan on the call."],
       ["Can I book without coming to Nalkheda?", "Yes. The sankalp is taken in your name. Choose “Online – live video” or “recorded video” when booking."],
       ["How is payment done?", "Pandit ji shares payment details on WhatsApp or by phone after confirming your booking."],
     ],
@@ -131,15 +173,18 @@ export const T = {
     wa: "व्हाट्सएप",
     call: "कॉल",
     heroH: "माँ बगलामुखी हवन, नलखेड़ा",
-    heroP: "माँ बगलामुखी मंदिर, नलखेड़ा (मध्य प्रदेश) में पं. ऋषभ शर्मा द्वारा पूर्ण विधि-विधान से हवन। बुकिंग के लिए सीधे कॉल या व्हाट्सएप करें।",
+    heroP: "माँ बगलामुखी मंदिर, नलखेड़ा (जिला आगर मालवा, म.प्र.) में पं. ऋषभ शर्मा द्वारा पूर्ण विधि-विधान से हवन। बुकिंग के लिए सीधे कॉल या व्हाट्सएप करें।",
     explore: "हवन के प्रकार देखें",
     callNow: "पंडित जी को कॉल करें",
     hint: "कमल को घुमाएँ · जगाने के लिए टैप करें",
     pujaH: "हवन के प्रकार",
-    pujaSub: "अपनी आवश्यकता के अनुसार पूजा चुनें।",
-    book: "यह पूजा बुक करें",
-    popular: "विशेष मनोकामना",
+    pujaSub: "माँ बगलामुखी हवन तीन प्रकार से होता है। कार्ड स्वाइप करें, बुक करने के लिए सामने के कार्ड पर टैप करें।",
+    bookThis: "यह सेवा बुक करें",
+    book: "बुक करें",
+    tapBook: "बुक करने के लिए टैप करें  ›",
+    onCall: "जानकारी कॉल पर",
     dakshina: "दक्षिणा",
+    receipt: "रसीद",
     panditH: "आपके पुरोहित",
     panditSub: "तिथि, मुहूर्त और संकल्प के लिए सीधे पंडित जी से बात करें।",
     panditRole: "पुरोहित, माँ बगलामुखी मंदिर",
@@ -147,23 +192,24 @@ export const T = {
     howH: "कैसे होता है",
     howSub: "सरल, पारदर्शी, व्यक्तिगत।",
     s1h: "पूजा चुनें और संदेश भेजें",
-    s1p: "सामान्य या विशेष पूजा चुनें और अपना विवरण व्हाट्सएप पर भेजें, या कॉल करें।",
+    s1p: "कोई पूजा चुनें और अपना विवरण व्हाट्सएप पर भेजें, या कॉल करें।",
     s2h: "संकल्प व समय",
     s2p: "पंडित जी तिथि, मुहूर्त और आपके नाम का संकल्प तय करते हैं।",
-    s3h: "हवन संपन्न होता है",
-    s3p: "नलखेड़ा मंदिर में पूर्ण विधि से हवन किया जाता है।",
+    s3h: "पूजा संपन्न होती है",
+    s3p: "नलखेड़ा मंदिर में पूर्ण विधि से पूजा व हवन किया जाता है।",
     s4h: "दर्शन व प्रसाद",
     s4p: "स्वयं उपस्थित हों या लाइव / रिकॉर्डेड वीडियो पाएँ।",
     galH: "गैलरी",
-    galSub: "नलखेड़ा के पावन क्षण",
+    galSub: "नलखेड़ा के फोटो व वीडियो",
     malaH: "डिजिटल माला",
     malaSub: "जाप गिनने के लिए टैप करें।",
     rounds: "पूर्ण मालाएँ:",
     per: "हर माला में 108",
     faqH: "प्रश्न",
     faq: [
-      ["सामान्य और विशेष पूजा में क्या अंतर है?", "सामान्य पूजा (₹2,100) 45 मिनट की पूजा व हवन है। विशेष पूजा (₹5,100) 1 घंटे की होती है, जो विशेष मनोकामना के लिए की जाती है, इसमें 21 प्रकार की जड़ी-बूटी के साथ लाल मिर्च का हवन होता है।"],
-      ["क्या मंदिर की रसीद शामिल है?", "सामान्य पूजा के ₹2,100 में ₹350 मंदिर रसीद के लगते हैं। अन्य जानकारी के लिए पंडित जी से व्हाट्सएप पर पूछें।"],
+      ["तीनों पूजा में क्या अंतर है?", "सामान्य पूजा (₹2,100) 45 मिनट की पूजा व हवन है। विशेष पूजा (₹5,100) 1 घंटे की होती है, जो विशेष मनोकामना के लिए 21 प्रकार की जड़ी-बूटियों के द्वारा की जाती है। महाविशेष पूजा (₹11,000) सर्वबाधा निवारण के लिए 36 प्रकार की जड़ी-बूटियों के द्वारा विधि-विधान के साथ 2 घंटे की पूजा है।"],
+      ["रसीद कितनी लगती है?", "सामान्य पूजा: ₹350 (₹2,100 में शामिल)। विशेष पूजा: ₹500। महाविशेष पूजा: ₹700।"],
+      ["अनुष्ठान कैसे बुक करें?", "पंडित जी को +91 91790 74823 पर कॉल करें। कॉल द्वारा आपको अनुष्ठान की पूरी जानकारी प्राप्त होगी।"],
       ["क्या नलखेड़ा आए बिना बुकिंग हो सकती है?", "हाँ। संकल्प आपके नाम से लिया जाता है। बुकिंग में “ऑनलाइन – लाइव वीडियो” या “रिकॉर्डेड वीडियो” चुनें।"],
       ["भुगतान कैसे होता है?", "बुकिंग की पुष्टि के बाद पंडित जी व्हाट्सएप या फ़ोन पर भुगतान विवरण देते हैं।"],
     ],
@@ -177,7 +223,7 @@ export const T = {
     fNoteP: "गोत्र, परिवारजनों के नाम, आपकी मनोकामना",
     send: "व्हाट्सएप पर जारी रखें",
     waHello: "जय माँ बगलामुखी 🙏 मुझे नलखेड़ा में हवन बुकिंग की जानकारी चाहिए।",
-    msg: { book: "मुझे यह पूजा बुक करनी है", name: "नाम", date: "पसंदीदा तिथि", flexible: "कोई भी", mode: "माध्यम", note: "टिप्पणी" },
+    msg: { book: "मुझे यह सेवा बुक करनी है", name: "नाम", date: "पसंदीदा तिथि", flexible: "कोई भी", mode: "माध्यम", note: "टिप्पणी" },
   },
 } as const;
 

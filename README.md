@@ -5,7 +5,8 @@ Booking site for Maa Baglamukhi havan at Nalkheda (M.P.), built with Next.js (st
 ## Edit content
 
 All text, prices and contact details live in [`lib/content.ts`](lib/content.ts) (Hindi and English).
-To add photos, put them in `public/gallery/` and set `src: "/gallery/your-photo.jpg"` in the `GALLERY` list.
+To add photos or videos, put them in `public/gallery/` and add them to the `GALLERY` list, e.g.
+`{ type: "video", src: "/gallery/aarti.mp4", poster: "/gallery/aarti.jpg", en: "Aarti", hi: "आरती" }` (poster optional; keep videos short and under ~20 MB).
 
 ## Run locally
 

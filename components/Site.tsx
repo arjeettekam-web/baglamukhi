@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as RPointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as RPointerEvent } from "react";
 import HeroScene from "./HeroScene";
+import PujaRing from "./PujaRing";
 import { CONFIG, GALLERY, PUJAS, T, rupees, waLink, withBase, type Lang } from "@/lib/content";
 
 /* ---------- Language store (localStorage, Hindi by default) ---------- */
@@ -23,8 +24,6 @@ const tilt = (e: RPointerEvent<HTMLElement>) => {
   const t = e.currentTarget, r = t.getBoundingClientRect();
   const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
   t.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-  t.style.setProperty("--mx", `${(x + 0.5) * 100}%`);
-  t.style.setProperty("--my", `${(y + 0.5) * 100}%`);
 };
 const untilt = (e: RPointerEvent<HTMLElement>) => { e.currentTarget.style.transform = ""; };
 
@@ -35,27 +34,33 @@ export default function Site() {
 
   const [sheet, setSheet] = useState<number | null>(null);
   const [form, setForm] = useState({ name: "", date: "", mode: 0, note: "" });
-  const [lightbox, setLightbox] = useState<string | null>(null);
+  const [lb, setLb] = useState<number | null>(null);
   const [count, setCount] = useState(0);
   const [rounds, setRounds] = useState(0);
   const [hit, setHit] = useState(false);
   const [minDate, setMinDate] = useState<string>();
   const hitTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const swipeX = useRef<number | null>(null);
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   // Today's date is only known in the browser (the page is prerendered at build time).
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMinDate(new Date().toISOString().slice(0, 10)), []);
 
-  useEffect(() => {
-    if (sheet === null) return;
-    document.body.style.overflow = "hidden";
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setSheet(null);
-    window.addEventListener("keydown", esc);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", esc); };
-  }, [sheet]);
+  const lbStep = useCallback((d: number) => setLb((i) => (i === null ? i : (i + d + GALLERY.length) % GALLERY.length)), []);
 
-  const name = (p: { en: string; hi: string }) => p[lang];
+  useEffect(() => {
+    if (sheet === null && lb === null) return;
+    document.body.style.overflow = "hidden";
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setSheet(null); setLb(null); }
+      if (lb !== null && e.key === "ArrowRight") lbStep(1);
+      if (lb !== null && e.key === "ArrowLeft") lbStep(-1);
+    };
+    window.addEventListener("keydown", key);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", key); };
+  }, [sheet, lb, lbStep]);
+
   const helloLink = waLink(t.waHello);
   const tel = `tel:${CONFIG.phoneTel}`;
 
@@ -64,7 +69,7 @@ export default function Site() {
     const p = PUJAS[sheet], m = t.msg;
     const msg = [
       lang === "hi" ? "जय माँ बगलामुखी 🙏" : "Jai Maa Baglamukhi 🙏",
-      `${m.book}: *${p.hi} (${p.en}) – ${rupees(p.price)}*`,
+      `${m.book}: *${p.hi} (${p.en})${p.price ? ` – ${rupees(p.price)}` : ""}*`,
       `${m.name}: ${form.name || "-"}`,
       `${m.date}: ${form.date || m.flexible}`,
       `${m.mode}: ${t.modes[form.mode]}`,
@@ -91,6 +96,7 @@ export default function Site() {
   };
 
   const p = sheet === null ? null : PUJAS[sheet];
+  const media = lb === null ? null : GALLERY[lb];
 
   return (
     <>
@@ -123,8 +129,8 @@ export default function Site() {
             <div className="strip">
               {PUJAS.map((x, i) => (
                 <button key={x.id} className="chip" onClick={() => setSheet(i)}>
-                  <b>{x.icon} {name(x)} · {rupees(x.price)}</b>
-                  {x.time[lang]} · {x.tag[lang]}
+                  <b>{x.icon} {x[lang]}{x.price ? ` · ${rupees(x.price)}` : ""}</b>
+                  {x.time ? `${x.time[lang]} · ` : ""}{x.tag[lang]}
                 </button>
               ))}
             </div>
@@ -134,34 +140,21 @@ export default function Site() {
         <section id="havan">
           <h2 className="reveal">{t.pujaH}</h2>
           <p className="sub reveal">{t.pujaSub}</p>
-          <div className="pujas">
+          <PujaRing lang={lang} onBook={setSheet} />
+          <div className="list">
             {PUJAS.map((x, i) => (
-              <article key={x.id} className={`puja reveal${x.featured ? " featured" : ""}`} onPointerMove={tilt} onPointerLeave={untilt}>
-                {x.featured && (
-                  <>
-                    <div className="ribbon">{t.popular}</div>
-                    <div className="embers" aria-hidden="true">{Array.from({ length: 14 }, (_, k) => <i key={k} />)}</div>
-                  </>
-                )}
-                <div className="puja-top">
-                  <span className="puja-ic">{x.icon}</span>
-                  <div>
-                    <h3>{name(x)}</h3>
-                    <div className="alt">{lang === "hi" ? x.en : x.hi}</div>
-                  </div>
+              <div className="row reveal" key={x.id}>
+                <div className="ic">{x.icon}</div>
+                <div>
+                  <b>{x[lang]} <em>{x.price ? rupees(x.price) : t.onCall}</em></b>
+                  <span>
+                    {x.time ? `${x.time[lang]} · ` : ""}
+                    {x.receipt ? `${t.receipt} ${rupees(x.receipt)} · ` : ""}
+                    {x.tag[lang]}
+                  </span>
                 </div>
-                <div className="price">
-                  <small>{t.dakshina}</small>
-                  {rupees(x.price)}
-                </div>
-                <div className="meta">
-                  <span>⏱ {x.time[lang]}</span>
-                  <span>{x.tag[lang]}</span>
-                </div>
-                <p className="puja-desc">{x.desc[lang]}</p>
-                <ul className="ticks">{x.points[lang].map((pt) => <li key={pt}>{pt}</li>)}</ul>
-                <button className={`btn ${x.featured ? "btn-gold" : "btn-ghost"}`} onClick={() => setSheet(i)}>{t.book}</button>
-              </article>
+                <button className="btn btn-gold btn-sm" onClick={() => setSheet(i)}>{t.book}</button>
+              </div>
             ))}
           </div>
         </section>
@@ -174,7 +167,7 @@ export default function Site() {
             <div className="pandit-body">
               <h3>{CONFIG.pandit[lang]}</h3>
               <div className="alt">{CONFIG.pandit[other]}</div>
-              <p>{t.panditRole}<br />{CONFIG.place[lang]}</p>
+              <p>{t.panditRole}<br />📍 {CONFIG.place[lang]}</p>
               <a className="phone" href={tel}>{CONFIG.phoneDisplay}</a>
               <div className="pandit-btns">
                 <a className="btn btn-gold btn-sm" href={tel}><PhoneIcon />{t.call}</a>
@@ -182,6 +175,26 @@ export default function Site() {
                 <a className="btn btn-ghost btn-sm" href={CONFIG.mapsUrl} target="_blank" rel="noopener">📍 {t.directions}</a>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="gallery">
+          <h2 className="reveal">{t.galH}</h2>
+          <p className="sub reveal">{t.galSub}</p>
+          <div className="masonry">
+            {GALLERY.map((g, i) => (
+              <button className="tile reveal" key={g.src} onClick={() => setLb(i)} onPointerMove={tilt} onPointerLeave={untilt} aria-label={g[lang]}>
+                {g.type === "video" ? (
+                  <>
+                    <video src={withBase(g.src) + (g.poster ? "" : "#t=0.1")} poster={g.poster && withBase(g.poster)} muted playsInline preload="metadata" />
+                    <span className="play" aria-hidden="true">▶</span>
+                  </>
+                ) : (
+                  <img src={withBase(g.src)} alt={g[lang]} loading="lazy" />
+                )}
+                <span className="cap">{g[lang]}</span>
+              </button>
+            ))}
           </div>
         </section>
 
@@ -194,19 +207,6 @@ export default function Site() {
                 <div className="n">{i + 1}</div>
                 <div><b>{t[h]}</b><p>{t[d]}</p></div>
               </div>
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <h2 className="reveal">{t.galH}</h2>
-          <p className="sub reveal">{t.galSub}</p>
-          <div className="gallery">
-            {GALLERY.map((g) => (
-              <figure className="tile" key={g.en} onPointerMove={tilt} onPointerLeave={untilt} onClick={() => g.src && setLightbox(withBase(g.src))}>
-                {g.src ? <img src={withBase(g.src)} alt={g.en} loading="lazy" /> : <span className="e">{g.e}</span>}
-                <figcaption>{g[lang]}</figcaption>
-              </figure>
             ))}
           </div>
         </section>
@@ -232,14 +232,45 @@ export default function Site() {
 
       <footer>
         <div className="brand">{CONFIG.pandit[lang]}</div>
-        <div>{CONFIG.temple[lang]}, {CONFIG.place[lang]}</div>
+        <div>{CONFIG.temple[lang]}</div>
+        <div>📍 {CONFIG.place[lang]}</div>
         <div><a href={tel}>{CONFIG.phoneDisplay}</a></div>
         <div className="notice">{t.notice}</div>
+        <div className="hi" style={{ color: "var(--gold)", marginTop: 10 }}>॥ जय माता दी ॥</div>
       </footer>
 
       <a className="fab" href={helloLink} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><WaIcon /></a>
 
-      {lightbox && <div id="lb" className="on" onClick={() => setLightbox(null)}><img src={lightbox} alt="" /></div>}
+      {media && (
+        <div
+          id="lb"
+          role="dialog"
+          aria-modal="true"
+          aria-label={media[lang]}
+          onClick={(e) => e.target === e.currentTarget && setLb(null)}
+          onPointerDown={(e) => (swipeX.current = e.clientX)}
+          onPointerUp={(e) => {
+            if (swipeX.current === null) return;
+            const dx = e.clientX - swipeX.current;
+            swipeX.current = null;
+            if (Math.abs(dx) > 50) lbStep(dx < 0 ? 1 : -1);
+          }}
+        >
+          {media.type === "video" ? (
+            <video key={media.src} src={withBase(media.src)} poster={media.poster && withBase(media.poster)} controls autoPlay playsInline />
+          ) : (
+            <img key={media.src} src={withBase(media.src)} alt={media[lang]} />
+          )}
+          <div className="lb-cap">{media[lang]} · {lb! + 1}/{GALLERY.length}</div>
+          <button className="lb-btn lb-close" onClick={() => setLb(null)} aria-label="Close">×</button>
+          {GALLERY.length > 1 && (
+            <>
+              <button className="lb-btn lb-prev" onClick={() => lbStep(-1)} aria-label="Previous">‹</button>
+              <button className="lb-btn lb-next" onClick={() => lbStep(1)} aria-label="Next">›</button>
+            </>
+          )}
+        </div>
+      )}
 
       <div id="backdrop" className={sheet !== null ? "on" : ""} onClick={() => setSheet(null)} />
       <div id="sheet" className={sheet !== null ? "on" : ""} role="dialog" aria-modal="true" aria-labelledby="shTitle" aria-hidden={sheet === null}>
@@ -248,14 +279,16 @@ export default function Site() {
         {p && (
           <>
             <div className="big">{p.icon}</div>
-            <h3 id="shTitle">{name(p)}</h3>
-            <div className="hi" style={{ color: "var(--gold)", fontSize: 14 }}>{lang === "hi" ? p.en : p.hi}</div>
+            <h3 id="shTitle">{p[lang]}</h3>
+            <div className="hi" style={{ color: "var(--gold)", fontSize: 14 }}>{p[other]}</div>
             <p style={{ marginTop: 8, color: "var(--muted)", fontSize: 14 }}>{p.desc[lang]}</p>
             <ul>{p.points[lang].map((x) => <li key={x}>{x}</li>)}</ul>
             <div className="meta">
-              <span>{t.dakshina} {rupees(p.price)}</span>
-              <span>⏱ {p.time[lang]}</span>
+              {p.price ? <span>{t.dakshina} {rupees(p.price)}</span> : <span>📞 {t.onCall}</span>}
+              {p.time && <span>⏱ {p.time[lang]}</span>}
+              {p.receipt && <span>🧾 {t.receipt} {rupees(p.receipt)}</span>}
             </div>
+            {!p.price && <a className="btn btn-gold" href={tel}><PhoneIcon />{t.callNow}</a>}
           </>
         )}
         <label htmlFor="fName">{t.fName}</label>
@@ -269,6 +302,7 @@ export default function Site() {
         <label htmlFor="fMsg">{t.fNote}</label>
         <textarea id="fMsg" rows={2} placeholder={t.fNoteP} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
         <button className="btn btn-wa" onClick={send}><WaIcon />{t.send}</button>
+        {p?.price ? <a className="btn btn-ghost" href={tel}><PhoneIcon />{t.callNow}</a> : null}
       </div>
     </>
   );

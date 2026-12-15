@@ -9,7 +9,7 @@ const deva = Noto_Sans_Devanagari({ variable: "--f-deva", subsets: ["devanagari"
 
 const title = "माँ बगलामुखी हवन, नलखेड़ा – पं. ऋषभ शर्मा | Baglamukhi Havan Nalkheda";
 const description =
-  "नलखेड़ा (म.प्र.) में माँ बगलामुखी हवन बुक करें: सामान्य पूजा ₹2,100 (45 मिनट), विशेष पूजा ₹5,100 (1 घंटा, 21 जड़ी-बूटी के साथ लाल मिर्च हवन)। पं. ऋषभ शर्मा – 9179074823.";
+  "नलखेड़ा (जिला आगर मालवा, म.प्र.) में माँ बगलामुखी हवन: सामान्य पूजा ₹2,100 (45 मिनट), विशेष पूजा ₹5,100 (1 घंटा, 21 जड़ी-बूटियाँ), महाविशेष पूजा ₹11,000 (2 घंटे, 36 जड़ी-बूटियाँ, सर्वबाधा निवारण)। अनुष्ठान हेतु कॉल करें: पं. ऋषभ शर्मा – 9179074823.";
 
 export const metadata: Metadata = {
   title,
@@ -30,8 +30,8 @@ const jsonLd = {
   name: CONFIG.pandit.en,
   jobTitle: "Purohit",
   telephone: CONFIG.phoneTel,
-  address: { "@type": "PostalAddress", addressLocality: "Nalkheda", addressRegion: "Madhya Pradesh", addressCountry: "IN" },
-  makesOffer: PUJAS.map((p) => ({
+  address: { "@type": "PostalAddress", addressLocality: "Nalkheda", addressRegion: "Madhya Pradesh", streetAddress: "Maa Baglamukhi Mandir, Dist. Agar Malwa", addressCountry: "IN" },
+  makesOffer: PUJAS.filter((p) => p.price).map((p) => ({
     "@type": "Offer",
     name: `${p.en} – Maa Baglamukhi Havan`,
     price: p.price,
