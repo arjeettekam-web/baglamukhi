@@ -21,10 +21,22 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://baglamukhi
   .replace(/^http:\/\//, "https://")
   .replace(/\/$/, "");
 
+function verificationCode(raw = "") {
+  const code = (/content=["']([^"']+)/.exec(raw)?.[1] ?? raw).trim();
+  return /^[\w-]{20,}$/.test(code) ? code : "";
+}
+
 export const SEO = {
-  title: "माँ बगलामुखी हवन नलखेड़ा | Baglamukhi Havan & Puja Nalkheda – पं. ऋषभ शर्मा",
-  description:
-    "नलखेड़ा (जिला आगर मालवा, म.प्र.) स्थित माँ बगलामुखी मंदिर में हवन, पूजा व अनुष्ठान बुक करें। सामान्य पूजा ₹2,100, विशेष पूजा ₹5,100 (21 जड़ी-बूटियाँ), महाविशेष पूजा ₹11,000 (36 जड़ी-बूटियाँ, सर्वबाधा निवारण)। Book Baglamukhi havan in Nalkheda with Pt. Rishabh Sharma: call / WhatsApp 9179074823.",
+  hi: {
+    title: "माँ बगलामुखी हवन नलखेड़ा | Baglamukhi Havan & Puja Nalkheda",
+    description:
+      "नलखेड़ा के माँ बगलामुखी मंदिर में पं. ऋषभ शर्मा से हवन, पूजा व अनुष्ठान बुक करें। पूजा ₹2,100 से, स्वयं आकर या ऑनलाइन। कॉल / व्हाट्सएप: 9179074823।",
+  },
+  en: {
+    title: "Baglamukhi Havan & Puja in Nalkheda: Price & Booking",
+    description:
+      "Book Maa Baglamukhi havan, puja or anushthan at Nalkheda with Pt. Rishabh Sharma. Puja from ₹2,100, in person or online by live video. Call / WhatsApp 9179074823.",
+  },
   keywords: [
     // English
     "Baglamukhi Havan Nalkheda",
@@ -62,7 +74,8 @@ export const SEO = {
     "पीताम्बरा माँ",
   ],
   // Google Search Console "HTML tag" verification code (set as repo variable GOOGLE_SITE_VERIFICATION).
-  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
+  // Accepts the code or the whole pasted <meta> tag; anything too short to be a real code is ignored.
+  googleVerification: verificationCode(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION),
 };
 
 export type Puja = {

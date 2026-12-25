@@ -1,15 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as RPointerEvent } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import HeroScene from "./HeroScene";
+import { GuideLinks } from "./Guide";
 import PujaRing from "./PujaRing";
 import { CONFIG, GALLERY, PUJAS, T, rupees, waLink, withBase, type Lang } from "@/lib/content";
-
-/* ---------- Language store (localStorage, Hindi by default) ---------- */
-const listeners = new Set<() => void>();
-const subscribe = (cb: () => void) => { listeners.add(cb); return () => { listeners.delete(cb); }; };
-const readLang = (): Lang => { try { return localStorage.getItem("lang") === "en" ? "en" : "hi"; } catch { return "hi"; } };
-const writeLang = (l: Lang) => { try { localStorage.setItem("lang", l); } catch {} listeners.forEach((f) => f()); };
+import { pagePath } from "@/lib/seo";
 
 const WaIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.12c-.25.69-1.44 1.32-1.98 1.37-.51.05-1.15.07-1.86-.12a17 17 0 0 1-1.68-.62c-2.96-1.28-4.88-4.27-5.03-4.47-.14-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.13 1 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.18 1.41z" /></svg>
@@ -27,8 +24,7 @@ const tilt = (e: RPointerEvent<HTMLElement>) => {
 };
 const untilt = (e: RPointerEvent<HTMLElement>) => { e.currentTarget.style.transform = ""; };
 
-export default function Site() {
-  const lang = useSyncExternalStore(subscribe, readLang, () => "hi" as Lang);
+export default function Site({ lang }: { lang: Lang }) {
   const t = T[lang];
   const other: Lang = lang === "hi" ? "en" : "hi";
 
@@ -42,7 +38,6 @@ export default function Site() {
   const hitTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const swipeX = useRef<number | null>(null);
 
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   // Today's date is only known in the browser (the page is prerendered at build time).
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMinDate(new Date().toISOString().slice(0, 10)), []);
@@ -106,9 +101,9 @@ export default function Site() {
           <small>{t.tag}</small>
         </div>
         <div className="hbtns">
-          <button className="btn btn-ghost btn-sm" onClick={() => writeLang(other)} aria-label="Change language">
+          <Link className="btn btn-ghost btn-sm" href={pagePath(other)} hrefLang={other} lang={other}>
             {lang === "hi" ? "EN" : "हिं"}
-          </button>
+          </Link>
           <a className="btn btn-ghost btn-sm btn-ic" href={tel} aria-label={t.call}><PhoneIcon /></a>
           <a className="btn btn-wa btn-sm" href={helloLink} target="_blank" rel="noopener">{t.wa}</a>
         </div>
@@ -165,6 +160,7 @@ export default function Site() {
           <div className="about-body reveal">
             {t.aboutP.map((para) => <p key={para.slice(0, 24)}>{para}</p>)}
           </div>
+          <GuideLinks lang={lang} />
         </section>
 
         <section id="pandit">
