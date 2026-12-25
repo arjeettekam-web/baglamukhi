@@ -23,8 +23,9 @@ One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
 
 ## SEO
 
-- Title, description and keywords: `SEO` in [`lib/content.ts`](lib/content.ts). The About section and FAQ there are the main indexable text.
-- Generated at build: `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, share images (`app/opengraph-image.jpg`), canonical URL and JSON-LD (WebSite, HinduTemple, Person, Service with prices, FAQPage).
-- The site URL comes from GitHub Pages automatically (`SITE_URL` in the workflow), so a custom domain needs no code change.
-- Google Search Console: add a URL-prefix property for the site, choose **HTML tag**, copy only the `content="…"` code into repo **Settings → Secrets and variables → Actions → Variables** as `GOOGLE_SITE_VERIFICATION`, re-run the deploy, then verify and submit `sitemap.xml`.
-- Live at the custom domain https://baglamukhishakti.com, so `robots.txt` and `sitemap.xml` sit at the domain root where crawlers expect them. Keep **Settings → Pages → Enforce HTTPS** on.
+- Pages, each in Hindi and English (`/en/…`): home, `maa-baglamukhi` (about the goddess) and `baglamukhi-mandir-nalkheda` (temple visitor guide). Guide text lives in [`lib/guides.ts`](lib/guides.ts).
+- Home title and description: `SEO` in [`lib/content.ts`](lib/content.ts). Canonicals, hreflang and JSON-LD: [`lib/seo.ts`](lib/seo.ts).
+- To add a guide: add an entry to `GUIDES`, then copy an existing guide `page.tsx` under both `app/(hi)/` and `app/(en)/en/`. The sitemap and links update themselves.
+- If prices, timings or phone numbers change, update both `lib/content.ts` and `lib/guides.ts`.
+- The site URL comes from GitHub Pages automatically (`SITE_URL` in the workflow). Keep **Settings → Pages → Enforce HTTPS** on.
+- Google Search Console: add a URL-prefix property, choose **HTML tag**, and put the long code (or the whole tag) into repo **Settings → Secrets and variables → Actions → Variables** as `GOOGLE_SITE_VERIFICATION`. Re-run the deploy, verify, then submit `sitemap.xml`. Values that are not a real code are ignored.
